@@ -220,6 +220,10 @@ item.create.assembly_plate_obsidian.name=Unprocessed Sturdy Sheet
 item.create.funnel_andesite.name=Andesite Funnel
 item.create.funnel_brass.name=Brass Funnel
 
+## ITEM TOOLTIPS ##
+tooltip.create.mystical_mechanics_converter.c2mm=Create to Mystycal Mechanics
+tooltip.create.mystical_mechanics_converter.mm2c=Mystycal Mechanics to Create
+
 ## FLUIDS ##
 fluid.create.milk=Milk
 fluid.create.chocolate=Chocolate

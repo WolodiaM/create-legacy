@@ -1,0 +1,70 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "model": "create:mystical_mechanics_converter/base"
+  },
+  "variants": {
+    "facing=up": {
+      "model": "create:mystical_mechanics_converter/base",
+      "x": 90,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm",
+          "y": 180
+        }
+      }
+    },
+    "facing=down": {
+      "model": "create:mystical_mechanics_converter/base",
+      "x": 270,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm",
+          "y": 180
+        }
+      }
+    },
+    "facing=north": {
+      "model": "create:mystical_mechanics_converter/base",
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm"
+        }
+      }
+    },
+    "facing=south": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 180,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm"
+        }
+      }
+    },
+    "facing=east": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 90,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm"
+        }
+      }
+    },
+    "facing=west": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 270,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm"
+        }
+      }
+    },
+    "inventory": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 90,
+      "submodel": {
+        "control": { "model": "create:mystical_mechanics_converter/c2mm" }
+      }
+    }
+  }
+}

@@ -193,7 +193,8 @@ public class CreateLegacyEventHandler {
         if (MysticalMechanicsCompat.ENABLED) {
             // Lets say it is more efficient than water wheel, but less efficient
             // than a direct engine.
-            event.registerCapacity(BlockInit.MYSTICAL_MECHANICS_CONVERTER.get() , 32.0F);
+            event.registerCapacity(BlockInit.MYSTICAL_MECHANICS_CONVERTER_MM2C.get() , 32.0F);
+            event.registerStress(BlockInit.MYSTICAL_MECHANICS_CONVERTER_C2MM.get() , 32.0F);
         }
     }
 

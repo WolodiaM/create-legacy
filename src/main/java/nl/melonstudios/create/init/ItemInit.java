@@ -177,8 +177,10 @@ public final class ItemInit {
         }
 
         if (MysticalMechanicsCompat.ENABLED) {
-            CreateLegacy.proxy.setItemModel(BlockInit.MYSTICAL_MECHANICS_CONVERTER.get(),
-                new ModelResourceLocation(BlockInit.MYSTICAL_MECHANICS_CONVERTER.get().getRegistryName(), "inventory"));
+            CreateLegacy.proxy.setItemModel(BlockInit.MYSTICAL_MECHANICS_CONVERTER_C2MM.get(),
+                new ModelResourceLocation(BlockInit.MYSTICAL_MECHANICS_CONVERTER_C2MM.get().getRegistryName(), "inventory"));
+            CreateLegacy.proxy.setItemModel(BlockInit.MYSTICAL_MECHANICS_CONVERTER_MM2C.get(),
+                new ModelResourceLocation(BlockInit.MYSTICAL_MECHANICS_CONVERTER_MM2C.get().getRegistryName(), "inventory"));
         }
     }
 

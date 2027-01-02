@@ -7,8 +7,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import nl.melonstudios.create.block.compat.BlockMysticalMechanicsConverter;
-import nl.melonstudios.create.tileentity.TileEntityKineticGeneratorBase;
+import nl.melonstudios.create.block.compat.BlockMysticalMechanicsConverterC2MM;
+import nl.melonstudios.create.tileentity.TileEntityKinetic;
 import mysticalmechanics.api.DefaultMechCapability;
 import mysticalmechanics.api.IMechCapability;
 
@@ -17,10 +17,10 @@ import javax.annotation.Nullable;
 
 import static mysticalmechanics.api.MysticalMechanicsAPI.MECH_CAPABILITY;
 
-public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGeneratorBase {
+public class TileEntityMysticalMechanicsConverter extends TileEntityKinetic {
     private IMechCapability mechCapability;
     private boolean hasPoweredMM = false;
-    private BlockMysticalMechanicsConverter.Direction old_dir = BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM;
+    // private BlockMysticalMechanicsConverter.Direction old_dir = BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM;
 
     // Constructor
     public TileEntityMysticalMechanicsConverter() {
@@ -50,55 +50,55 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
 
     @Override
     public void tick() {
-        if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
-            // We are broken, but not yet removed.
-            return;
-        }
+        // if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
+        //     // We are broken, but not yet removed.
+        //     return;
+        // }
         super.tick();
         if (this.world == null || this.world.isRemote) return;
-        if (this.old_dir != this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION)) {
-            this.updateGeneratedRotation();
-            // It seems like updateGeneratedRotation could run for enough time,
-            // to make make block broken in-between of these two calls.
-            if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
-                // We are broken, but not yet removed.
-                return;
-            }
-            if (this.old_dir == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM) {
-                this.reactivateSource = true;
-            }
-            this.old_dir = this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION);
-        }
-        if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM) {
-            this.hasPoweredMM = this.getSpeed() != 0;
+        // if (this.old_dir != this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION)) {
+        //     this.updateGeneratedRotation();
+        //     // It seems like updateGeneratedRotation could run for enough time,
+        //     // to make make block broken in-between of these two calls.
+        //     if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
+        //         // We are broken, but not yet removed.
+        //         return;
+        //     }
+        //     if (this.old_dir == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM) {
+        //         this.reactivateSource = true;
+        //     }
+        //     this.old_dir = this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION);
+        // }
+        // if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM) {
+        //     this.hasPoweredMM = this.getSpeed() != 0;
             // Here we want create facing.
             // NOTE: Create operate on rotation direction and its speed.
             // Mystical Mechanics operates on power, and somehow calculates speed from it.
             float new_power = Math.abs(this.getSpeed());
             this.mechCapability.setPower(new_power, this.getCreateSide());
             // System.out.println("Adding power to MM side (" + new_power + ")");
-        } else if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
-            if (this.hasPoweredMM) {
-                this.updateMMOutput(true);
-                this.hasPoweredMM = false;
-            }
-            // System.out.println("Apply generator tick.");
-        }
+        // } else if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
+        //     if (this.hasPoweredMM) {
+        //         this.updateMMOutput(true);
+        //         this.hasPoweredMM = false;
+        //     }
+        //     // System.out.println("Apply generator tick.");
+        // }
     }
 
-    @Override
-    public float getGeneratedSpeed() {
-        if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
-            // We are broken, but not yet removed.
-            return 0.0F;
-        }
-        if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
-            // System.out.println("Generating from MM power "+this.mechCapability.getPower(this.getMMSide()));
-            return (float) this.mechCapability.getPower(this.getMMSide());
-        } else {
-            return 0.0F;
-        }
-    }
+    // @Override
+    // public float getGeneratedSpeed() {
+    //     if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
+    //         // We are broken, but not yet removed.
+    //         return 0.0F;
+    //     }
+    //     if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
+    //         // System.out.println("Generating from MM power "+this.mechCapability.getPower(this.getMMSide()));
+    //         return (float) this.mechCapability.getPower(this.getMMSide());
+    //     } else {
+    //         return 0.0F;
+    //     }
+    // }
 
     // MM IO
     public void updateMMOutput(boolean depower) {
