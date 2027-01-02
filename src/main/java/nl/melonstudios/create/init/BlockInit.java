@@ -240,8 +240,8 @@ public final class BlockInit {
     public static Optional<Block> MYSTICAL_MECHANICS_CONVERTER_MM2C = Optional.empty();
     static {
         if (MysticalMechanicsCompat.ENABLED) {
-            MYSTICAL_MECHANICS_CONVERTER_C2MM = Optional.of(registerBlockWithItem(new BlockMysticalMechanicsConverterC2MM(Material.ROCK, MapColor.STONE)));
-            MYSTICAL_MECHANICS_CONVERTER_MM2C = Optional.of(registerBlockWithItem(new BlockMysticalMechanicsConverterMM2C(Material.ROCK, MapColor.STONE)));
+            MYSTICAL_MECHANICS_CONVERTER_C2MM = Optional.of(registerBlockWithItem(new BlockMysticalMechanicsConverter(Material.ROCK, MapColor.STONE, true)));
+            MYSTICAL_MECHANICS_CONVERTER_MM2C = Optional.of(registerBlockWithItem(new BlockMysticalMechanicsConverter(Material.ROCK, MapColor.STONE, false)));
         }
     }
     //endregion
